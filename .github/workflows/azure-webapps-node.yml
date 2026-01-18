@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#000000">
+    <title>KONOHA GENERATOR 9999X - V6.0 EDISI HACKER</title>
+    
+    <!-- SheetJS -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    
+    <style>
+        /* ================================================
+           GAYA HACKER - MATRIX STYLE
+           ================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: 100%;
+            -moz-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+
+        html {
+            font-size: 14px;
+            height: 100%;
+            background: #000;
+        }
+
+        body {
+            background: #000;
+            color: #00ff41; /* Hijau Matrix */
+            font-family: 'Courier New', 'Monaco', 'Consolas', monospace;
+            line-height: 1.4;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 8px;
+            touch-action: manipulation;
+            position: relative;
+        }
+
+        /* Efek background matrix rain */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.3;
+        }
+
+        /* Nonaktifkan seleksi */
+        body, input, button {
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        /* ================================================
+           OVERLAY PROTEKSI - GAYA HACKER
+           ================================================ */
+        #protection-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            color: #ff0000;
+            z-index: 99999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        .protection-message {
+            border: 2px solid #ff0000;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.9);
+            max-width: 90%;
+            box-shadow: 0 0 30px #ff0000;
+            animation: protection-glitch 0.3s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .protection-message::before {
+            content: 'AKSES_DITOLAK';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            color: rgba(255, 0, 0, 0.1);
+            font-size: 0.8rem;
+        }
+
+        @keyframes protection-glitch {
+            0%, 100% { transform: translate(0); }
+            10% { transform: translate(-1px, 1px); }
+            20% { transform: translate(-1px, -1px); }
+            30% { transform: translate(1px, 1px); }
+            40% { transform: translate(1px, -1px); }
+            50% { transform: translate(-1px, 1px); }
+            60% { transform: translate(-1px, -1px); }
+            70% { transform: translate(1px, 1px); }
+            80% { transform: translate(1px, -1px); }
+            90% { transform: translate(-1px, 1px); }
+        }
+
+        /* ================================================
+           OVERLAY PROTEKSI KLIK KANAN
+           ================================================ */
+        #right-click-protection {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            z-index: 100000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ff0000;
+            font-family: 'Courier New', monospace;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+            animation: terminal-boot 1s;
+        }
+
+        .right-click-message {
+            border: 2px solid #ff0000;
+            padding: 30px 40px;
+            background: rgba(0, 0, 0, 0.9);
+            box-shadow: 0 0 30px #ff0000;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .right-click-message::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 0, 0, 0.1),
+                transparent
+            );
+            animation: scan-red 2s linear infinite;
+        }
+
+        @keyframes scan-red {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        @keyframes terminal-boot {
+            0% { opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* ================================================
+           COUNTDOWN & TOMBOL CLOSE
+           ================================================ */
+        .close-countdown {
+            margin-top: 20px;
+            font-size: 1rem;
+            color: #00ff41;
+            text-shadow: 0 0 5px #00ff41;
+            font-family: 'Courier New', monospace;
+            animation: countdown-flicker 0.5s infinite;
+        }
+
+        @keyframes countdown-flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .close-protection-btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #ff0000, #800000);
+            color: #fff;
+            border: 1px solid #ff3333;
+            border-radius: 0;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .close-protection-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .close-protection-btn:hover::before {
+            left: 100%;
+        }
+
+        .close-protection-btn:hover {
+            background: linear-gradient(135deg, #ff3333, #cc0000);
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+            text-shadow: 0 0 5px #fff;
+        }
+
+        /* ================================================
+           HEADER - GAYA TERMINAL
+           ================================================ */
+        .header {
+            text-align: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #00ff41;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header::before {
+            content: '> ';
+            color: #00ff41;
+            position: absolute;
+            left: 10px;
+            top: 0;
+            animation: cursor-blink 1s infinite;
+        }
+
+        .main-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00ff41;
+            text-shadow: 0 0 10px #00ff41;
+            margin-bottom: 3px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+        }
+
+        .main-title::after {
+            content: '_';
+            animation: cursor-blink 1s infinite;
+            color: #00ff41;
+        }
+
+        @keyframes cursor-blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .version {
+            font-size: 0.7rem;
+            color: #008f11;
+            opacity: 0.8;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+        }
+
+        /* ================================================
+           BAGIAN INPUT - TANPA TOMBOL PASTE
+           ================================================ */
+        .input-section {
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 400px) {
+            .input-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-group {
+            flex: 1;
+            width: 100%;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+            color: #00cc66;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* CONTAINER INPUT + TOMBOL COPY */
+        .input-with-buttons {
+            display: flex;
+            gap: 5px;
+            width: 100%;
+        }
+
+        .input-field {
+            flex: 3;
+            padding: 10px;
+            background: rgba(0, 20, 10, 0.8);
+            color: #00ff41;
+            border: 1px solid #00aa44;
+            border-radius: 0;
+            font-size: 0.95rem;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s;
+            height: 44px;
+            width: 100%;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #00ff41;
+            box-shadow: 0 0 10px rgba(0, 255, 102, 0.5);
+            background: rgba(0, 30, 15, 0.9);
+        }
+
+        /* TOMBOL COPY SAJA */
+        .input-btn {
+            flex: 1;
+            min-width: 100px;
+            height: 44px;
+            background: rgba(0, 20, 10, 0.8);
+            border: 1px solid #00ccff;
+            color: #00ccff;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border-radius: 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .input-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .input-btn:hover::before {
+            left: 100%;
+        }
+
+        .input-btn:hover {
+            background: #00ccff;
+            color: #000;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .char-counter {
+            font-size: 0.75rem;
+            color: #00ccff;
+            margin-top: 3px;
+            display: block;
+            font-family: 'Courier New', monospace;
+            text-align: right;
+        }
+
+        /* ================================================
+           LAYOUT VERTIKAL SIMETRIS - BARU!
+           ================================================ */
+        .vertical-layout-section {
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .vertical-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* 2 kolom sama lebar */
+            gap: 8px;
+            height: 320px; /* Total tinggi tetap */
+        }
+
+        /* KOLOM KIRI - 4 Tombol (masing-masing 25% tinggi) */
+        .left-column {
+            display: grid;
+            grid-template-rows: repeat(4, 1fr); /* 4 baris sama tinggi */
+            gap: 6px;
+            height: 100%;
+        }
+
+        .mode-btn-left {
+            padding: 0 8px;
+            height: 100%; /* 25% dari total tinggi */
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: rgba(0, 20, 10, 0.8);
+            border: 2px solid;
+            color: inherit;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Courier New', monospace;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* KOLOM KANAN - 2 Tombol (masing-masing 50% tinggi) */
+        .right-column {
+            display: grid;
+            grid-template-rows: repeat(2, 1fr); /* 2 baris sama tinggi */
+            gap: 6px;
+            height: 100%;
+        }
+
+        .generate-btn-right {
+            padding: 0 8px;
+            height: 100%; /* 50% dari total tinggi */
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: rgba(0, 20, 10, 0.9);
+            border: 3px solid;
+            color: inherit;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Courier New', monospace;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        /* Efek hover untuk semua tombol */
+        .mode-btn-left::before,
+        .generate-btn-right::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .mode-btn-left:hover::before,
+        .generate-btn-right:hover::before {
+            left: 100%;
+        }
+
+        .mode-btn-left:hover,
+        .generate-btn-right:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        /* WARNA TOMBOL KIRI (MODE) */
+        #mode-1 { border-color: #00ff41; color: #00ff41; }
+        #mode-1.active { background: #00ff41; color: #000; box-shadow: 0 0 15px #00ff41; }
+
+        #mode-2 { border-color: #ff3333; color: #ff3333; }
+        #mode-2.active { background: #ff3333; color: #fff; box-shadow: 0 0 15px #ff3333; }
+
+        #mode-3 { border-color: #ff9900; color: #ff9900; }
+        #mode-3.active { background: #ff9900; color: #000; box-shadow: 0 0 15px #ff9900; }
+
+        #mode-4 { border-color: #00ccff; color: #00ccff; }
+        #mode-4.active { background: #00ccff; color: #000; box-shadow: 0 0 15px #00ccff; }
+
+        /* WARNA TOMBOL KANAN (GENERATE) */
+        #btn-generate-anakan { border-color: #ff9900; color: #ff9900; }
+        #btn-generate-anakan:hover { background: #ff9900; color: #000; box-shadow: 0 0 20px #ff9900; }
+
+        #btn-generate-indukan { border-color: #00ff41; color: #00ff41; }
+        #btn-generate-indukan:hover { background: #00ff41; color: #000; box-shadow: 0 0 20px #00ff41; }
+
+        /* Responsive untuk mobile */
+        @media (max-width: 600px) {
+            .vertical-grid {
+                grid-template-columns: 1fr;
+                height: auto;
+                gap: 10px;
+            }
+            
+            .left-column,
+            .right-column {
+                height: auto;
+                min-height: 200px;
+            }
+            
+            .mode-btn-left {
+                min-height: 60px;
+            }
+            
+            .generate-btn-right {
+                min-height: 100px;
+                font-size: 1rem;
+            }
+        }
+
+        /* ================================================
+           TOMBOL AKSI - GAYA TERMINAL
+           ================================================ */
+        .action-section {
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        .action-btn {
+            padding: 12px 6px;
+            background: rgba(0, 20, 10, 0.8);
+            border: 1px solid;
+            color: inherit;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-align: center;
+            border-radius: 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .action-btn:hover::before {
+            left: 100%;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Warna tombol aksi */
+        .action-btn.excel { border-color: #00ff41; color: #00ff41; }
+        .action-btn.excel:hover { background: #00ff41; color: #000; }
+
+        .action-btn.copy { border-color: #00ccff; color: #00ccff; }
+        .action-btn.copy:hover { background: #00ccff; color: #000; }
+
+        .action-btn.clear { border-color: #ff9900; color: #ff9900; }
+        .action-btn.clear:hover { background: #ff9900; color: #000; }
+
+        .action-btn.order { border-color: #ff3333; color: #ff3333; }
+        .action-btn.order:hover { background: #ff3333; color: #fff; }
+
+        /* ================================================
+           STATUS BAR - GAYA TERMINAL
+           ================================================ */
+        .status-bar {
+            background: rgba(0, 40, 20, 0.3);
+            border: 1px solid #00ff41;
+            border-radius: 0;
+            padding: 10px;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            font-family: 'Courier New', monospace;
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .status-bar::before {
+            content: '>';
+            color: #00ff41;
+            margin-right: 8px;
+            animation: cursor-blink 1s infinite;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border: 2px solid #00ff41;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ================================================
+           TABEL HASIL - GAYA TERMINAL
+           ================================================ */
+        .results-section {
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border: 1px solid #00ff41;
+            border-radius: 0;
+            background: rgba(0, 20, 10, 0.8);
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 400px;
+        }
+
+        .results-table th {
+            background: rgba(0, 40, 20, 0.9);
+            color: #00ff41;
+            padding: 10px 8px;
+            font-size: 0.8rem;
+            border-bottom: 2px solid #00aa44;
+            position: sticky;
+            top: 0;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .results-table td {
+            padding: 10px 8px;
+            font-size: 0.85rem;
+            border-bottom: 1px solid rgba(0, 255, 102, 0.1);
+            text-align: center;
+            font-family: 'Courier New', monospace;
+        }
+
+        .results-table tr:nth-child(even) {
+            background: rgba(0, 255, 102, 0.05);
+        }
+
+        .results-table tr:hover {
+            background: rgba(0, 255, 102, 0.1);
+        }
+
+        .type-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 0;
+            font-size: 0.7rem;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .type-up {
+            background: rgba(0, 255, 102, 0.2);
+            color: #00ff41;
+            border: 1px solid #00ff41;
+        }
+
+        .type-down {
+            background: rgba(255, 102, 102, 0.2);
+            color: #ff6666;
+            border: 1px solid #ff6666;
+        }
+
+        /* ================================================
+           TOMBOL COPY PER BARIS
+           ================================================ */
+        .copy-row-btn {
+            padding: 4px 8px;
+            background: rgba(0, 20, 30, 0.8);
+            border: 1px solid #00ccff;
+            color: #00ccff;
+            font-size: 0.7rem;
+            font-weight: bold;
+            border-radius: 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 60px;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .copy-row-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 204, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .copy-row-btn:hover::before {
+            left: 100%;
+        }
+
+        .copy-row-btn:hover {
+            background: #00ccff;
+            color: #000;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 204, 255, 0.4);
+        }
+
+        .copy-row-btn.copied {
+            background: #00ff41;
+            color: #000;
+            border-color: #00ff41;
+            box-shadow: 0 0 10px #00ff41;
+        }
+
+        /* ================================================
+           OVERLAY ERROR
+           ================================================ */
+        .error-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .error-modal {
+            background: rgba(0, 20, 10, 0.9);
+            border: 2px solid #ff3366;
+            border-radius: 0;
+            padding: 25px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255, 51, 102, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .error-modal::before {
+            content: 'ERROR';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            color: rgba(255, 51, 102, 0.2);
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .error-title {
+            color: #ff3366;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255, 51, 102, 0.5);
+        }
+
+        .error-message {
+            color: #ff9999;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .error-close {
+            background: linear-gradient(135deg, #ff3366, #cc0044);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 0;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .error-close:hover {
+            background: linear-gradient(135deg, #ff6699, #ff3366);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.4);
+        }
+
+        /* ================================================
+           FOOTER
+           ================================================ */
+        .footer {
+            text-align: center;
+            padding: 12px 0;
+            font-size: 0.7rem;
+            color: #008f11;
+            opacity: 0.7;
+            border-top: 1px solid rgba(0, 255, 102, 0.2);
+            margin-top: 15px;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ================================================
+           KELAS UTILITAS
+           ================================================ */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-5 {
+            margin-bottom: 5px;
+        }
+
+        .mb-10 {
+            margin-bottom: 10px;
+        }
+
+        /* ================================================
+           STYLE PRINT
+           ================================================ */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Overlay Proteksi -->
+    <div id="protection-overlay" class="hidden">
+        <div class="protection-message">
+            <div class="glitch" data-text="⚠️ AKSES DITOLAK - TIM KONOHA">
+                ⚠️ AKSES DITOLAK - TIM KONOHA
+            </div>
+            <div style="margin-top: 15px; font-size: 1rem;">
+                KELUAR DARI PERCOBAAN ATAU IP ANDA AKAN DIBREACH
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay Proteksi Klik Kanan -->
+    <div id="right-click-protection" class="hidden">
+        <div class="right-click-message">
+            <div style="font-size: 1.8rem; margin-bottom: 10px;">AKSES DIBATASI</div>
+            <div style="font-size: 1.2rem; color: #ff3333;">KEAMANAN TIM KONOHA</div>
+            <div id="close-countdown" class="close-countdown">
+                TOMBOL CLOSE DALAM <span id="countdown-timer">30</span> DETIK
+            </div>
+            <button id="close-protection-btn" class="close-protection-btn">
+                AKHIRI SESSION
+            </button>
+        </div>
+    </div>
+
+    <!-- Overlay Error -->
+    <div id="error-overlay" class="error-overlay">
+        <div class="error-modal">
+            <div class="error-title" id="error-title">ERROR SISTEM</div>
+            <div class="error-message" id="error-message"></div>
+            <button id="error-close" class="error-close">TUTUP</button>
+        </div>
+    </div>
+
+    <!-- Kontainer Utama -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="main-title">GENERATOR KONOHA 9999X</h1>
+            <div class="version">V6.0 EDISI HACKER // SISTEM ONLINE</div>
+        </header>
+
+        <!-- Bagian Input TANPA TOMBOL PASTE -->
+        <section class="input-section">
+            <div class="input-row">
+                <div class="input-group">
+                    <label class="input-label">KPJ AWAL (11 KARAKTER)</label>
+                    <div class="input-with-buttons">
+                        <input type="text" id="kpj-input" class="input-field" 
+                               placeholder="06KE0249180" maxlength="11">
+                        <button id="copy-kpj-btn" class="input-btn">SALIN KPJ</button>
+                    </div>
+                    <span id="char-counter" class="char-counter">0/11</span>
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label">JUMLAH DATA</label>
+                    <input type="number" id="qty-input" class="input-field" 
+                           value="100" min="1" max="100000">
+                </div>
+            </div>
+        </section>
+
+        <!-- LAYOUT VERTIKAL SIMETRIS - BARU! -->
+        <section class="vertical-layout-section">
+            <div class="vertical-grid">
+                <!-- KOLOM KIRI: 4 Tombol Mode (masing-masing 25% tinggi) -->
+                <div class="left-column">
+                    <button id="mode-1" class="mode-btn-left active">
+                        NORMAL NAIK
+                    </button>
+                    <button id="mode-2" class="mode-btn-left">
+                        NORMAL TURUN
+                    </button>
+                    <button id="mode-3" class="mode-btn-left">
+                        TURUN-NAIK
+                    </button>
+                    <button id="mode-4" class="mode-btn-left">
+                        NAIK-TURUN
+                    </button>
+                </div>
+                
+                <!-- KOLOM KANAN: 2 Tombol Generate (masing-masing 50% tinggi) -->
+                <div class="right-column">
+                    <button id="btn-generate-anakan" class="generate-btn-right">
+                        GENERATE ANAKAN
+                    </button>
+                    <button id="btn-generate-indukan" class="generate-btn-right">
+                        GENERATE INDUKAN
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tombol Aksi -->
+        <section class="action-section">
+            <div class="action-grid">
+                <button id="btn-excel" class="action-btn excel">
+                    EXPORT EXCEL
+                </button>
+                <button id="btn-copy-all" class="action-btn copy">
+                    SALIN SEMUA
+                </button>
+                <button id="btn-clear" class="action-btn clear">
+                    HAPUS DATA
+                </button>
+                <button id="btn-order" class="action-btn order">
+                    ORDER DEWA
+                </button>
+            </div>
+        </section>
+
+        <!-- Dropdown WhatsApp -->
+        <div id="whatsapp-dropdown" class="whatsapp-dropdown" style="display: none;"></div>
+
+        <!-- Status Bar -->
+        <div class="status-bar" id="status-bar">
+            <span id="status-text">Sistem siap. Masukkan KPJ dan mulai urutan.</span>
+        </div>
+
+        <!-- Tabel Hasil -->
+        <section class="results-section">
+            <div class="table-container">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th width="50">No</th>
+                            <th>KPJ</th>
+                            <th width="70">Tipe</th>
+                            <th width="70">Salin</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-body">
+                        <!-- Hasil akan dimuat di sini -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            © SISTEM KONOHA • V6.0 EDISI HACKER • KONEKSI AMAN AKTIF
+        </footer>
+    </div>
+
+    <script>
+        // ============================================================
+        // SISTEM PROTEKSI TEMA HACKER
+        // ============================================================
+        const protectionOverlay = document.getElementById('protection-overlay');
+        const rightClickOverlay = document.getElementById('right-click-protection');
+        const closeCountdown = document.getElementById('close-countdown');
+        const countdownTimer = document.getElementById('countdown-timer');
+        const closeProtectionBtn = document.getElementById('close-protection-btn');
+        
+        let protectionTimeout = null;
+        let rightClickTimeout = null;
+        let countdownInterval = null;
+        let countdownSeconds = 30;
+
+        function startCountdown() {
+            countdownSeconds = 30;
+            countdownTimer.textContent = countdownSeconds;
+            
+            closeCountdown.style.display = 'block';
+            closeProtectionBtn.style.display = 'none';
+            
+            clearInterval(countdownInterval);
+            countdownInterval = setInterval(() => {
+                countdownSeconds--;
+                countdownTimer.textContent = countdownSeconds;
+                
+                if (countdownSeconds <= 0) {
+                    clearInterval(countdownInterval);
+                    closeCountdown.style.display = 'none';
+                    closeProtectionBtn.style.display = 'block';
+                }
+            }, 1000);
+        }
+
+        function showProtectionMessage() {
+            protectionOverlay.classList.remove('hidden');
+            
+            setTimeout(() => {
+                protectionOverlay.style.animation = 'protection-glitch 0.3s infinite';
+            }, 100);
+            
+            clearTimeout(protectionTimeout);
+            protectionTimeout = setTimeout(() => {
+                protectionOverlay.classList.add('hidden');
+                protectionOverlay.style.animation = '';
+            }, 5000);
+        }
+
+        function showRightClickProtection() {
+            startCountdown();
+            rightClickOverlay.classList.remove('hidden');
+            
+            clearTimeout(protectionTimeout);
+            protectionTimeout = setTimeout(() => {
+                protectionOverlay.classList.add('hidden');
+            }, 5000);
+            
+            showProtectionMessage();
+        }
+
+        function closeRightClickProtection() {
+            rightClickOverlay.classList.add('hidden');
+            clearInterval(countdownInterval);
+            clearTimeout(rightClickTimeout);
+            closeCountdown.style.display = 'none';
+            closeProtectionBtn.style.display = 'none';
+        }
+
+        // Blokir klik kanan
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            showRightClickProtection();
+            if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+            return false;
+        });
+
+        // Blokir shortcut keyboard untuk dev tools
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'F12' || 
+                (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
+                (e.ctrlKey && e.key === 'u') ||
+                (e.ctrlKey && e.key === 's') ||
+                (e.ctrlKey && e.key === 'p') ||
+                (e.altKey && e.key === 'Tab')) {
+                e.preventDefault();
+                showProtectionMessage();
+                return false;
+            }
+        });
+
+        // Cegah drag-and-drop dan seleksi teks
+        document.addEventListener('dragstart', function(e) { e.preventDefault(); return false; });
+        document.addEventListener('selectstart', function(e) { e.preventDefault(); return false; });
+
+        // ============================================================
+        // KODE APLIKASI - EDISI HACKER (RUMUS TETAP UTUH)
+        // ============================================================
+        const whatsappAdmins = [
+            { icon: '👑', name: 'Mr. Memed', number: '085353871945', code: 'konoha1' },
+            { icon: '🛡️', name: 'Mr. Abah', number: '081319497283', code: 'konoha2' },
+            { icon: '⚡', name: 'Mr. Jumanji', number: '088221966386', code: 'konoha3' },
+            { icon: '🔥', name: 'Mr. Sangkur', number: '082297845521', code: 'konoha4' },
+            { icon: '🎯', name: 'Mr. Hajuri', number: '085128059830', code: 'konoha5' },
+            { icon: '🚀', name: 'Mr. Udin', number: '082115975827', code: 'konoha6' },
+            { icon: '💎', name: 'Mr. Jebut', number: '081222354029', code: 'konoha7' },
+            { icon: '🌸', name: 'Mrs. Inonk', number: '08976281343', code: 'konoha8' }
+        ];
+
+        // State global - TIDAK BERUBAH
+        let currentMode = 'normal-naik';
+        let isGenerating = false;
+        let generatedData = []; // Menyimpan hasil GENERATE ANAKAN
+        let generatedIndukanData = []; // Menyimpan hasil GENERATE INDUKAN (filtered)
+
+        // Elemen DOM - UPDATE DENGAN ID BARU
+        const elements = {
+            kpjInput: document.getElementById('kpj-input'),
+            qtyInput: document.getElementById('qty-input'),
+            charCounter: document.getElementById('char-counter'),
+            copyKpjBtn: document.getElementById('copy-kpj-btn'),
+            
+            // Tombol mode baru
+            mode1: document.getElementById('mode-1'),
+            mode2: document.getElementById('mode-2'),
+            mode3: document.getElementById('mode-3'),
+            mode4: document.getElementById('mode-4'),
+            
+            // Tombol utama baru
+            btnGenerateIndukan: document.getElementById('btn-generate-indukan'),
+            btnGenerateAnakan: document.getElementById('btn-generate-anakan'),
+            
+            // Tombol aksi
+            btnExcel: document.getElementById('btn-excel'),
+            btnCopyAll: document.getElementById('btn-copy-all'),
+            btnClear: document.getElementById('btn-clear'),
+            btnOrder: document.getElementById('btn-order'),
+            
+            whatsappDropdown: document.getElementById('whatsapp-dropdown'),
+            
+            statusBar: document.getElementById('status-bar'),
+            statusText: document.getElementById('status-text'),
+            resultsBody: document.getElementById('results-body'),
+            
+            errorOverlay: document.getElementById('error-overlay'),
+            errorTitle: document.getElementById('error-title'),
+            errorMessage: document.getElementById('error-message'),
+            errorClose: document.getElementById('error-close')
+        };
+
+        // Inisialisasi
+        function init() {
+            setupEventListeners();
+            setupWhatsAppDropdown();
+            updateCharCounter();
+            
+            // Setup listener tombol close
+            closeProtectionBtn.addEventListener('click', closeRightClickProtection);
+            
+            // Set nilai default
+            elements.kpjInput.value = '06KE0249180';
+            elements.qtyInput.value = '100';
+            updateStatus();
+        }
+
+        // Event listeners
+        function setupEventListeners() {
+            // Event input
+            elements.kpjInput.addEventListener('input', updateCharCounter);
+            elements.kpjInput.addEventListener('input', updateStatus);
+            
+            // Tombol COPY
+            elements.copyKpjBtn.addEventListener('click', copyKPJToClipboard);
+            
+            // Tombol mode baru
+            elements.mode1.addEventListener('click', () => setMode('normal-naik'));
+            elements.mode2.addEventListener('click', () => setMode('normal-turun'));
+            elements.mode3.addEventListener('click', () => setMode('mundur-maju'));
+            elements.mode4.addEventListener('click', () => setMode('maju-mundur'));
+            
+            // Tombol utama baru
+            elements.btnGenerateIndukan.addEventListener('click', generateIndukan);
+            elements.btnGenerateAnakan.addEventListener('click', generateAnakan);
+            
+            // Tombol aksi
+            elements.btnExcel.addEventListener('click', exportExcel);
+            elements.btnCopyAll.addEventListener('click', copyAllToClipboard);
+            elements.btnClear.addEventListener('click', clearData);
+            elements.btnOrder.addEventListener('click', showWhatsAppOptions);
+            
+            // Tutup error
+            elements.errorClose.addEventListener('click', hideError);
+            
+            // Enter key untuk generate
+            elements.kpjInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') generateAnakan();
+            });
+        }
+
+        // Salin KPJ ke clipboard
+        function copyKPJToClipboard() {
+            const kpjValue = elements.kpjInput.value.trim();
+            if (!kpjValue) {
+                showError('COPY GAGAL', 'Tidak ada teks untuk disalin');
+                return;
+            }
+            
+            navigator.clipboard.writeText(kpjValue)
+                .then(() => {
+                    const originalText = elements.copyKpjBtn.innerHTML;
+                    elements.copyKpjBtn.innerHTML = '✓ TERSALIN';
+                    elements.copyKpjBtn.style.background = '#00ff41';
+                    elements.copyKpjBtn.style.color = '#000';
+                    elements.statusText.textContent = `📋 KPJ disalin: ${kpjValue}`;
+                    setTimeout(() => {
+                        elements.copyKpjBtn.innerHTML = originalText;
+                        elements.copyKpjBtn.style.background = '';
+                        elements.copyKpjBtn.style.color = '';
+                    }, 1500);
+                })
+                .catch((err) => {
+                    const textarea = document.createElement('textarea');
+                    textarea.value = kpjValue;
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    const originalText = elements.copyKpjBtn.innerHTML;
+                    elements.copyKpjBtn.innerHTML = '✓ TERSALIN';
+                    setTimeout(() => { elements.copyKpjBtn.innerHTML = originalText; }, 1500);
+                    elements.statusText.textContent = `📋 KPJ disalin: ${kpjValue}`;
+                });
+        }
+
+        // Setup dropdown WhatsApp
+        function setupWhatsAppDropdown() {
+            let html = '';
+            whatsappAdmins.forEach(admin => {
+                html += `
+                    <div class="whatsapp-item" data-number="${admin.number}" data-code="${admin.code}" style="padding: 10px; border-bottom: 1px solid rgba(255,51,102,0.3); cursor: pointer; color: #ff9999;">
+                        <div style="font-size: 1.2rem; margin-right: 10px;">${admin.icon}</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: bold; color: #fff;">${admin.name}</div>
+                            <div style="font-size: 0.9rem; color: #00ccff;">${admin.number}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            elements.whatsappDropdown.innerHTML = html;
+            elements.whatsappDropdown.querySelectorAll('.whatsapp-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const number = this.getAttribute('data-number');
+                    const code = this.getAttribute('data-code');
+                    openWhatsApp(number, code);
+                });
+            });
+        }
+
+        function showWhatsAppOptions() {
+            if (elements.whatsappDropdown.style.display === 'block') {
+                elements.whatsappDropdown.style.display = 'none';
+            } else {
+                elements.whatsappDropdown.style.display = 'block';
+                elements.whatsappDropdown.style.marginTop = '10px';
+                elements.whatsappDropdown.style.border = '1px solid #ff3333';
+                elements.whatsappDropdown.style.background = 'rgba(0, 0, 0, 0.95)';
+                elements.whatsappDropdown.style.padding = '10px';
+                elements.whatsappDropdown.style.borderRadius = '0';
+            }
+        }
+
+        function openWhatsApp(number, code) {
+            const formatted = number.startsWith('0') ? '62' + number.substring(1) : number;
+            const message = encodeURIComponent(`Halo, saya ingin order DewaKonoHa\nKode: ${code}`);
+            const url = `https://wa.me/${formatted}?text=${message}`;
+            window.open(url, '_blank');
+            elements.whatsappDropdown.style.display = 'none';
+        }
+
+        // Counter karakter
+        function updateCharCounter() {
+            const length = elements.kpjInput.value.length;
+            elements.charCounter.textContent = `${length}/11`;
+            elements.charCounter.style.color = length === 11 ? '#00ff41' : 
+                                               length > 11 ? '#ff3333' : '#ff9900';
+        }
+
+        // Set mode - TIDAK BERUBAH
+        function setMode(mode) {
+            currentMode = mode;
+            [elements.mode1, elements.mode2, elements.mode3, elements.mode4].forEach(btn => {
+                btn.classList.remove('active');
+            });
+            const activeBtn = {
+                'normal-naik': elements.mode1,
+                'normal-turun': elements.mode2,
+                'mundur-maju': elements.mode3,
+                'maju-mundur': elements.mode4
+            }[mode];
+            if (activeBtn) activeBtn.classList.add('active');
+            updateStatus();
+        }
+
+        // Update status - TIDAK BERUBAH
+        function updateStatus() {
+            const kpj = elements.kpjInput.value || '06KE0249180';
+            const middle = kpj.slice(4, 10) || '024918';
+            const lastTwo = parseInt(middle) % 100;
+            const messages = {
+                'normal-naik': `INPUT: ${kpj} → URUTAN MAJU`,
+                'normal-turun': `INPUT: ${kpj} → URUTAN MUNDUR`,
+                'mundur-maju': `INPUT: ${kpj} → TURUN ${lastTwo} KE 00 → NAIK`,
+                'maju-mundur': `INPUT: ${kpj} → NAIK ${99-lastTwo} KE 99 → TURUN`
+            };
+            const message = messages[currentMode] || messages['normal-naik'];
+            elements.statusText.textContent = message;
+        }
+
+        // Validasi - TIDAK BERUBAH
+        function validateInput() {
+            const kpj = elements.kpjInput.value.trim();
+            const qty = parseInt(elements.qtyInput.value);
+            if (!kpj) { showError('ERROR INPUT', 'Masukkan urutan KPJ awal'); return null; }
+            if (kpj.length !== 11) { showError('ERROR PANJANG', 'KPJ harus 11 karakter'); return null; }
+            const lastDigit = kpj.slice(10);
+            if (!/^[0-9]$/.test(lastDigit)) { showError('ERROR DIGIT', 'Digit terakhir harus angka'); return null; }
+            const middleDigits = kpj.slice(4, 10);
+            if (!/^\d{6}$/.test(middleDigits)) { showError('ERROR URUTAN', '6 digit tengah harus angka'); return null; }
+            if (isNaN(qty) || qty < 1 || qty > 100000) { showError('ERROR JUMLAH', 'Jumlah data 1-100.000'); return null; }
+            return {
+                kpj: kpj,
+                prefix: kpj.slice(0, 4),
+                middle: parseInt(middleDigits, 10),
+                last: parseInt(lastDigit, 10),
+                qty: qty
+            };
+        }
+
+        // Fungsi perhitungan - TIDAK BERUBAH (RUMUS UTUH)
+        function calculateUp(number) {
+            const last1 = number % 10;
+            const last3 = number % 1000;
+            const last4 = number % 10000;
+            if ([0,1000,2000,3000,4000,5000,6000,7000,8000,9000].includes(last4)) return 6;
+            if ([0,100,200,300,400,600,700,800,900].includes(last3)) return 6;
+            if (last3 === 500) return 5;
+            if (last1 === 5) return 7;
+            return 8;
+        }
+
+        function calculateDown(number) {
+            const last1 = number % 10;
+            const last3 = number % 1000;
+            const last4 = number % 10000;
+            if ([999,1999,2999,3999,4999,5999,6999,7999,8999,9999].includes(last4)) return 4;
+            if ([99,199,299,399,599,699,799,899,999].includes(last3)) return 4;
+            if (last3 === 499) return 5;
+            if (last1 === 4) return 3;
+            return 2;
+        }
+
+        // ============================================================
+        // FUNGSI GENERATOR UTAMA - TIDAK BERUBAH (RUMUS UTUH)
+        // ============================================================
+        function generateAnakan() {
+            if (isGenerating) return;
+            const data = validateInput();
+            if (!data) return;
+            isGenerating = true;
+            elements.btnGenerateAnakan.disabled = true;
+            elements.statusText.innerHTML = '<span class="loading"></span> MEMBUAT URUTAN ANAKAN...';
+            const originalText = elements.btnGenerateAnakan.innerHTML;
+            elements.btnGenerateAnakan.innerHTML = 'MEMPROSES...';
+            setTimeout(() => {
+                let results;
+                switch(currentMode) {
+                    case 'normal-naik': results = generateNormalUp(data); break;
+                    case 'normal-turun': results = generateNormalDown(data); break;
+                    case 'mundur-maju': results = generateMundurMaju(data); break;
+                    case 'maju-mundur': results = generateMajuMundur(data); break;
+                    default: results = generateNormalUp(data);
+                }
+                generatedData = results.map(r => r.kpj);
+                generatedIndukanData = [];
+                renderResults(results);
+                elements.statusText.textContent = `✅ URUTAN ANAKAN DIBUAT: ${results.length} entri`;
+                elements.btnGenerateAnakan.disabled = false;
+                elements.btnGenerateAnakan.innerHTML = originalText;
+                isGenerating = false;
+                elements.btnGenerateAnakan.style.boxShadow = '0 0 30px #ff9900';
+                setTimeout(() => { elements.btnGenerateAnakan.style.boxShadow = ''; }, 1000);
+            }, 100);
+        }
+
+        // Fungsi generasi - TIDAK BERUBAH
+        function generateNormalUp(data) {
+            const results = [];
+            let number = data.middle;
+            let extra = data.last;
+            for (let i = 0; i < data.qty; i++) {
+                number++;
+                const inc = calculateUp(number);
+                extra = (extra + inc) % 10;
+                results.push({
+                    kpj: data.prefix + number.toString().padStart(6, '0') + extra,
+                    type: 'UP'
+                });
+            }
+            return results;
+        }
+
+        function generateNormalDown(data) {
+            const results = [];
+            let number = data.middle;
+            let extra = data.last;
+            for (let i = 0; i < data.qty; i++) {
+                number--;
+                if (number < 0) break;
+                const inc = calculateDown(number);
+                extra = (extra + inc) % 10;
+                results.push({
+                    kpj: data.prefix + number.toString().padStart(6, '0') + extra,
+                    type: 'DOWN'
+                });
+            }
+            return results;
+        }
+
+        function generateMundurMaju(data) {
+            const results = [];
+            let number = data.middle;
+            let extra = data.last;
+            const stepsDown = number % 100;
+            const downData = [];
+            for (let i = 0; i <= stepsDown; i++) {
+                if (i > 0) {
+                    number--;
+                    const inc = calculateDown(number);
+                    extra = (extra + inc) % 10;
+                }
+                downData.unshift({
+                    kpj: data.prefix + number.toString().padStart(6, '0') + extra,
+                    type: 'DOWN'
+                });
+            }
+            let count = 0;
+            for (const item of downData) {
+                if (count >= data.qty) break;
+                results.push(item);
+                count++;
+            }
+            for (let i = count; i < data.qty; i++) {
+                number++;
+                const inc = calculateUp(number);
+                extra = (extra + inc) % 10;
+                results.push({
+                    kpj: data.prefix + number.toString().padStart(6, '0') + extra,
+                    type: 'UP'
+                });
+            }
+            return results;
+        }
+
+        function generateMajuMundur(data) {
+            const results = [];
+            let number = data.middle;
+            let extra = data.last;
+            const stepsUp = 99 - (number % 100);
+            const upData = [];
+            for (let i = 0; i <= stepsUp; i++) {
+                if (i > 0) {
+                    number++;
+                    const inc = calculateUp(number);
+                    extra = (extra + inc) % 10;
+                }
+                upData.unshift({
+                    kpj: data.prefix + number.toString().padStart(6, '0') + extra,
+                    type: 'UP'
+                });
+            }
+            let count = 0;
+            for (const item of upData) {
+                if (count >= data.qty) break;
+                results.push(item);
+                count++;
+            }
+            for (let i = count; i < data.qty; i++) {
+                number--;
+                if (number < 0) break;
+                const inc = calculateDown(number);
+                extra = (extra + inc) % 10;
+                results.push({
+                    kpj: data.prefix + number.toString().padStart(6, '0') + extra,
+                    type: 'DOWN'
+                });
+            }
+            return results;
+        }
+
+        // Generate Indukan - TIDAK BERUBAH
+        function generateIndukan() {
+            if (generatedData.length === 0) {
+                showError('ERROR INDUKAN', 'Generate Anakan terlebih dahulu!');
+                return;
+            }
+            elements.statusText.innerHTML = '<span class="loading"></span> MEMFILTER INDUKAN...';
+            const originalText = elements.btnGenerateIndukan.innerHTML;
+            elements.btnGenerateIndukan.innerHTML = 'MEMFILTER...';
+            setTimeout(() => {
+                generatedIndukanData = generatedData.filter(kpj => {
+                    const digit8 = kpj.charAt(8);
+                    const digit9 = kpj.charAt(9);
+                    return digit8 === '0' && digit9 === '0';
+                });
+                if (generatedIndukanData.length === 0) {
+                    elements.statusText.textContent = '⚠️ TIDAK ADA INDUKAN DITEMUKAN (tidak ada pattern 00)';
+                    elements.btnGenerateIndukan.innerHTML = originalText;
+                    elements.btnGenerateIndukan.style.boxShadow = '0 0 20px #ff3333';
+                    setTimeout(() => { elements.btnGenerateIndukan.style.boxShadow = ''; }, 2000);
+                    return;
+                }
+                const hasilIndukan = generatedIndukanData.map(kpj => ({ kpj: kpj, type: 'INDUKAN' }));
+                renderResults(hasilIndukan);
+                elements.statusText.textContent = `✅ ${generatedIndukanData.length} INDUKAN DITEMUKAN`;
+                elements.btnGenerateIndukan.innerHTML = originalText;
+                elements.btnGenerateIndukan.style.boxShadow = '0 0 30px #00ff41';
+                setTimeout(() => { elements.btnGenerateIndukan.style.boxShadow = ''; }, 1000);
+            }, 300);
+        }
+
+        // Render hasil - TIDAK BERUBAH
+        function renderResults(results) {
+            let html = '';
+            results.forEach((item, index) => {
+                const isIndukan = item.type === 'INDUKAN';
+                const typeClass = isIndukan ? 'type-up' : (item.type === 'UP' ? 'type-up' : 'type-down');
+                const typeText = isIndukan ? 'INDUKAN' : (item.type === 'UP' ? 'NAIK' : 'TURUN');
+                html += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${item.kpj}</td>
+                        <td><span class="type-badge ${typeClass}">${typeText}</span></td>
+                        <td>
+                            <button class="copy-row-btn" data-kpj="${item.kpj}">📋 SALIN</button>
+                        </td>
+                    </tr>
+                `;
+            });
+            elements.resultsBody.innerHTML = html;
+            elements.resultsBody.querySelectorAll('.copy-row-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const kpj = this.getAttribute('data-kpj');
+                    copySingleKPJ(kpj, this);
+                });
+            });
+        }
+
+        // Fungsi untuk menyalin single KPJ - TIDAK BERUBAH
+        function copySingleKPJ(kpj, button) {
+            navigator.clipboard.writeText(kpj)
+                .then(() => {
+                    const originalText = button.innerHTML;
+                    button.innerHTML = '✓ TERSALIN';
+                    button.classList.add('copied');
+                    elements.statusText.textContent = `📋 TERSALIN: ${kpj}`;
+                    setTimeout(() => {
+                        button.innerHTML = originalText;
+                        button.classList.remove('copied');
+                    }, 1500);
+                })
+                .catch((err) => {
+                    const textarea = document.createElement('textarea');
+                    textarea.value = kpj;
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    const originalText = button.innerHTML;
+                    button.innerHTML = '✓ TERSALIN';
+                    button.classList.add('copied');
+                    elements.statusText.textContent = `📋 TERSALIN: ${kpj}`;
+                    setTimeout(() => {
+                        button.innerHTML = originalText;
+                        button.classList.remove('copied');
+                    }, 1500);
+                });
+        }
+
+        // Export ke Excel - TIDAK BERUBAH
+        function exportExcel() {
+            const dataToExport = generatedIndukanData.length > 0 ? generatedIndukanData : generatedData;
+            if (dataToExport.length === 0) {
+                showError('ERROR EXPORT', 'Buat urutan sebelum export');
+                return;
+            }
+            try {
+                const first = dataToExport[0];
+                const last = dataToExport[dataToExport.length - 1];
+                const count = dataToExport.length;
+                const type = generatedIndukanData.length > 0 ? 'INDUKAN' : 'ANAKAN';
+                const fileName = `KONOHA_${type}_${first}_${last}_${count}_${Date.now()}.xlsx`;
+                const wsData = dataToExport.map(kpj => [kpj]);
+                const ws = XLSX.utils.aoa_to_sheet(wsData);
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, `DATA_${type}`);
+                const originalText = elements.btnExcel.innerHTML;
+                elements.btnExcel.innerHTML = 'MENGENKRIPSI...';
+                setTimeout(() => {
+                    XLSX.writeFile(wb, fileName);
+                    elements.btnExcel.innerHTML = originalText;
+                    elements.statusText.textContent = `✅ ${type} DIEKSPOR: ${fileName}`;
+                }, 500);
+            } catch (error) {
+                showError('EXPORT GAGAL', error.message);
+            }
+        }
+
+        // Salin semua ke clipboard - TIDAK BERUBAH
+        function copyAllToClipboard() {
+            const dataToCopy = generatedIndukanData.length > 0 ? generatedIndukanData : generatedData;
+            if (dataToCopy.length === 0) {
+                showError('ERROR SALIN', 'Tidak ada data untuk disalin');
+                return;
+            }
+            const text = dataToCopy.join('\n');
+            const type = generatedIndukanData.length > 0 ? 'INDUKAN' : 'ANAKAN';
+            const originalText = elements.btnCopyAll.innerHTML;
+            elements.btnCopyAll.innerHTML = 'MENGENKRIPSI...';
+            navigator.clipboard.writeText(text)
+                .then(() => {
+                    elements.btnCopyAll.innerHTML = '✅ TERSALIN!';
+                    elements.btnCopyAll.style.background = '#00ff41';
+                    elements.btnCopyAll.style.color = '#000';
+                    elements.btnCopyAll.style.borderColor = '#00ff41';
+                    setTimeout(() => {
+                        elements.btnCopyAll.innerHTML = originalText;
+                        elements.btnCopyAll.style.background = '';
+                        elements.btnCopyAll.style.color = '';
+                        elements.btnCopyAll.style.borderColor = '';
+                    }, 1500);
+                    elements.statusText.textContent = `✅ ${dataToCopy.length} ${type} disalin ke clipboard`;
+                })
+                .catch((err) => {
+                    const textarea = document.createElement('textarea');
+                    textarea.value = text;
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    elements.btnCopyAll.innerHTML = '✅ TERSALIN!';
+                    setTimeout(() => { elements.btnCopyAll.innerHTML = originalText; }, 1500);
+                    elements.statusText.textContent = `✅ ${dataToCopy.length} ${type} disalin (metode lama)`;
+                });
+        }
+
+        // Hapus data - TIDAK BERUBAH
+        function clearData() {
+            if (generatedData.length === 0 && generatedIndukanData.length === 0) return;
+            if (confirm('⚠️ KONFIRMASI HAPUS DATA\n\nTindakan ini tidak dapat dibatalkan.')) {
+                elements.resultsBody.innerHTML = '';
+                generatedData = [];
+                generatedIndukanData = [];
+                elements.statusText.textContent = '🗑️ SEMUA DATA DIHAPUS - Sistem direset';
+                elements.btnClear.style.background = '#ff9900';
+                elements.btnClear.style.color = '#000';
+                setTimeout(() => {
+                    elements.btnClear.style.background = '';
+                    elements.btnClear.style.color = '';
+                }, 1000);
+            }
+        }
+
+        // Penanganan error - TIDAK BERUBAH
+        function showError(title, message) {
+            elements.errorTitle.textContent = title;
+            elements.errorMessage.textContent = message;
+            elements.errorOverlay.style.display = 'flex';
+        }
+
+        function hideError() {
+            elements.errorOverlay.style.display = 'none';
+        }
+
+        // Inisialisasi saat load
+        document.addEventListener('DOMContentLoaded', init);
+        
+        // Proteksi tambahan: Cegah meninggalkan halaman
+        window.addEventListener('beforeunload', function(e) {
+            if (generatedData.length > 0) {
+                e.preventDefault();
+                e.returnValue = '⚠️ DATA BELUM DISIMPAN AKAN HILANG\n\nKonfirmasi keluar?';
+                return e.returnValue;
+            }
+        });
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'g') { e.preventDefault(); generateAnakan(); }
+            if (e.ctrlKey && e.key === 'i') { e.preventDefault(); generateIndukan(); }
+            if (e.ctrlKey && e.key === 'e') { e.preventDefault(); exportExcel(); }
+            if (e.ctrlKey && e.key === 'c' && !e.shiftKey) { e.preventDefault(); copyAllToClipboard(); }
+            if (e.ctrlKey && e.shiftKey && e.key === 'C') { e.preventDefault(); copyKPJToClipboard(); }
+        });
+    </script>
+</body>
+</html>
